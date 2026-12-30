@@ -277,7 +277,8 @@
     <td>程式資料夾的 <code>box</code> 裡放 <code>.box</code> 檔。
         見<a href="#add-word">加字加詞</a></td></tr>
 <tr><td>換配色、字級、可見度</td>
-    <td>狀態列按<strong>右鍵</strong>。見<a href="#menu">右鍵選單</a></td></tr>
+    <td>狀態列按<strong>右鍵</strong> → <span class="k">介面設定…</span>，或在中文模式打
+        <code>,,ui</code> 再按 <kbd>Space</kbd>。見<a href="#menu">右鍵選單</a></td></tr>
 <tr><td>暫時關掉</td>
     <td>點 <span class="k">停</span>，或左鍵點<a href="#status-bar">系統匣圖示</a></td></tr>
 <tr><td>結束程式</td><td>右鍵 → <span class="k">結束</span>，或打 <code>,,q</code></td></tr>
@@ -324,8 +325,8 @@
 掃描結果記在檔案上，所以同一台電腦裡搬資料夾或複製一份都不會再慢，換電腦才會重來。</p>
 
 <h3 id="autostart">開機時自動啟動</h3>
-<p>在右鍵選單勾選 <span class="k">開機時自動啟動</span>，下次登入 Windows 時程式就會自己開起來。
-再點一次取消。不需要管理員權限，只影響你自己這個 Windows 帳號。</p>
+<p>在右鍵選單的 <span class="k">介面設定…</span> 裡勾選 <span class="k">開機時自動啟動</span> 再按確定，下次登入 Windows 時程式就會自己開起來。
+取消勾選再按確定就關掉。不需要管理員權限，只影響你自己這個 Windows 帳號。</p>
 
 <p>勾選時會在登錄檔的
 <code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run</code>
@@ -333,12 +334,12 @@
 取消勾選就把它刪掉。</p>
 <ul>
   <li><strong>資料夾搬走之後要重新勾一次。</strong>登錄檔裡記的是舊位置，
-      所以搬完之後選單上會變成沒勾，再勾一次就換成新位置。</li>
+      所以搬完之後介面設定裡會變成沒勾，再勾一次按確定就換成新位置。</li>
   <li><strong>要刪掉整個資料夾之前，先取消勾選。</strong>忘了的話那個值會留在登錄檔裡，
       可以到工作管理員的「啟動應用程式」把 <code>EatShiamy</code> 停用，
       或在 PowerShell 執行下面這行把它刪掉：
 <pre>reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v EatShiamy</pre></li>
-  <li>在工作管理員或 Windows 設定裡把它停用之後，選單上<strong>仍然顯示勾選</strong>，
+  <li>在工作管理員或 Windows 設定裡把它停用之後，介面設定裡<strong>仍然顯示勾選</strong>，
       因為程式不讀那邊的狀態。要重新打開，也請回到那裡打開。</li>
   <li>只有下載回來的 <code>EatShiamy.exe</code> 可以用。從原始碼執行時這一項是灰的。</li>
 </ul>
@@ -507,11 +508,11 @@
 <h3 id="auto-suspend">只在某些程式裡停用（自動啟停）</h3>
 <p>遊戲、用字母當快速鍵的繪圖軟體這類永遠不打中文的程式，可以讓輸入法
 <strong>一切過去就自己停用、切走就自己恢復</strong>。打開：右鍵選單
-<span class="k">停用設定</span> → <span class="k">自動啟停（只在勾選的程式裡停用）</span>。</p>
+<span class="k">介面設定…</span> → 在「自動啟停」那一組勾選 <span class="k">只在下列程式裡自動停用輸入法</span>，再按確定。</p>
 
 <p>打開之後，在某支程式裡<strong>停用</strong>（停用鍵、<span class="k">停</span>、
 系統匣左鍵都算）就會把那支程式記下來；在記下來的程式裡<strong>恢復</strong>就拿掉。
-清單也列在 <span class="k">停用設定</span> 裡，可以直接勾選。</p>
+清單也列在 <span class="k">介面設定…</span> 裡，可以按 <span class="k">移除</span> 把程式拿掉；要加入一支程式，就是在它裡面按停用。</p>
 <ul>
   <li><strong>以執行檔為單位，不分視窗。</strong>Windows Terminal 裡的 vim 跟旁邊的
       PowerShell 是同一支程式，那種情況請改用 <a href="#vim">vim 模式</a>。</li>
@@ -522,9 +523,9 @@
 </ul>
 
 <h3 id="start-suspended">啟動後預設停用</h3>
-<p>想讓程式一開起來先不攔鍵盤，要用的時候再自己打開，就到右鍵選單
-<span class="k">停用設定</span> 勾選 <span class="k">啟動後預設停用</span>。
-勾選的當下不會有變化，下次啟動才生效。</p>
+<p>想讓程式一開起來先不攔鍵盤，要用的時候再自己打開，就到右鍵選單的
+<span class="k">介面設定…</span> 勾選 <span class="k">啟動後預設停用</span> 再按確定。
+按下確定的當下不會有變化，下次啟動才生效。</p>
 
 <p>開起來之後要恢復，下面任何一個都可以：</p>
 <ul>
@@ -569,21 +570,29 @@
 想一直看得到請到通知區域設定把 <code>EatShiamy</code> 打開。</p>
 
 <p><strong>可見度</strong>：沒打字時條子會變淡（預設 20%），打字時變清楚（預設 80%），
-滑鼠移上去一律完全清楚。打字時、不打字時、停用時三個值與<strong>淡出延遲</strong>都在右鍵選單裡調。
+滑鼠移上去一律完全清楚。打字時、不打字時、停用時三個值與<strong>淡出延遲</strong>都在右鍵選單的 <span class="k">介面設定…</span> 裡用滑桿調；
+拖可見度滑桿時，狀態列會暫時變成那個值給你看，放開一下子就恢復，按確定才會記住。
 設成 <strong>0%</strong> 就整條收起來，要叫回來請<strong>右鍵點系統匣圖示</strong>。
 注意「打字時 0%」連候選字都看不到；淡出延遲同時決定切換模式後條子亮多久，
-所以切模式後大約要等兩倍的時間才開始淡。</p>
+所以切模式後大約要等兩倍的時間才開始淡（延遲設 10 秒時約 20 秒）。</p>
 
 <p><strong>通知方式</strong>：更新、加字加詞、鍵衝突與設定的回饋，預設會另外跳一則
-Windows 通知。開著專注輔助、或關掉了 Windows 通知而收不到的話，改成
+Windows 通知。開著專注輔助、或關掉了 Windows 通知而收不到的話，到 <span class="k">介面設定…</span> 改成
 <span class="k">浮動視窗</span>。<span class="k">重啟更新</span>只出現在狀態列上，
 因為 Windows 通知按不下去。</p>
 
 <h3 id="menu">右鍵選單</h3>
-<p>在狀態列或系統匣圖示上按右鍵都是同一個選單，所有設定都在這裡，
+<p>在狀態列或系統匣圖示上按右鍵都是同一個選單，所有設定都從這裡進去，
 選了立刻生效也會被記住。項目右邊印著對應的<a href="#hotstring">快速指令</a>；
 最上面那一行是版本號。條子被拖到看不見、或調得太淡找不到時，按
 <span class="k">回到預設外觀</span>。</p>
+
+<p><span class="k">介面設定…</span> 會另外開一個視窗，裡面是不常動的設定：配色、字體大小、
+三個可見度、淡出延遲、開機時自動啟動、啟動後預設停用、自動啟停與通知方式。
+在中文模式打 <code>,,ui</code> 再按 <kbd>Space</kbd> 也能開啟。視窗已開啟時，再執行一次會把它帶到前景。
+這個視窗裡的改動要按 <span class="k">確定</span> 才生效，按 <span class="k">取消</span> 就什麼都不變。
+配色與字體大小可以先在視窗裡那條預覽列上看效果；<span class="k">回到預設</span> 只把配色、字體大小、
+可見度與淡出延遲填回預設值，同樣要按確定。</p>
 
 <h3 id="move-resize">搬移與調整寬度</h3>
 <ul>
@@ -1004,6 +1013,8 @@ Windows 通知。開著專注輔助、或關掉了 Windows 通知而收不到的
     <td><strong>clip</strong>board</td></tr>
 <tr><td><code>,,vim</code></td><td>開關 <a href="#vim">vim 模式</a></td>
     <td><strong>vim</strong></td></tr>
+<tr><td><code>,,ui</code></td><td>開啟<a href="#menu">介面設定</a></td>
+    <td><strong>u</strong>ser <strong>i</strong>nterface（使用者介面）</td></tr>
 <tr><td><code>,,q</code></td><td>結束程式（跟右鍵選單的「結束」同一件事，不會再問一次）</td>
     <td><strong>q</strong>uit</td></tr>
 </table>
@@ -1193,7 +1204,7 @@ yre  今天 天氣 不錯</pre>
 <p>下面這幾組拆碼是<a href="#hotstring">快速指令</a>，<strong>不能拿來加字加詞</strong>：</p>
 
 <pre>,,t   ,,c   ,,sp   ,,a   ,,rl   ,,box   ,,log
-,,liu   ,,pin   ,,zhu   ,,fh   ,,clip   ,,vim   ,,q</pre>
+,,liu   ,,pin   ,,zhu   ,,fh   ,,clip   ,,vim   ,,ui   ,,q</pre>
 
 <p>寫了的話那一行會被當成有問題，同一個檔裡其他行照常載入，加上
 <code>*</code> 或 <code>!</code> 也繞不過去。<strong>只有這幾組確切的拆碼是保留字</strong> ——
