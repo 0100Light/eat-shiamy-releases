@@ -149,6 +149,7 @@
       <li><a href="#smartscreen">第一次執行會被 Windows 攔下來</a></li>
       <li><a href="#first-run-slow"
              title="第一次啟動會很慢，這是正常的">第一次啟動很慢</a></li>
+      <li><a href="#autostart">開機時自動啟動</a></li>
     </ul></li>
   <li><a href="#typing">打字</a>
     <ul><li><a href="#punctuation">標點符號</a></li>
@@ -156,7 +157,8 @@
   <li><a href="#mixed-input">中英混輸</a>
     <ul><li><a href="#switch-mode">切換中文／英數</a></li>
         <li><a href="#custom-hotkey">自訂切換鍵、停用鍵與全半形鍵</a></li>
-        <li><a href="#auto-suspend">只在某些程式裡停用（自動啟停）</a></li></ul></li>
+        <li><a href="#auto-suspend">只在某些程式裡停用（自動啟停）</a></li>
+        <li><a href="#start-suspended">啟動後預設停用</a></li></ul></li>
   <li><a href="#status-bar">狀態列</a>
     <ul>
       <li><a href="#menu">右鍵選單</a></li>
@@ -294,9 +296,9 @@
       預設配色是深色底加一格黃色的「嘸蝦米」徽章。</li>
 </ol>
 
-<p>不需要安裝、不需要管理員權限、不會寫進登錄檔。整個資料夾刪掉就是移除乾淨。
-不會開機自動啟動，想要的話把 <code>EatShiamy.exe</code> 的捷徑放進
-<kbd>Win</kbd>+<kbd>R</kbd> → <code>shell:startup</code>。</p>
+<p>不需要安裝、不需要管理員權限，預設不會寫登錄檔，整個資料夾刪掉就是移除乾淨。
+唯一的例外是<a href="#autostart">開機時自動啟動</a>：預設關著，勾選之後會寫一個登錄值，
+刪資料夾之前要先取消勾選。</p>
 
 <div class="box warn">
 <p><strong>資料夾要整個搬</strong>：<code>EatShiamy.exe</code> 需要旁邊的
@@ -320,6 +322,27 @@
 <p><strong>在一台電腦上第一次執行約 10～15 秒，之後每次不到半秒。</strong>
 慢的是 Windows Defender 掃描新程式（約 13 秒），不是輸入法本身。
 掃描結果記在檔案上，所以同一台電腦裡搬資料夾或複製一份都不會再慢，換電腦才會重來。</p>
+
+<h3 id="autostart">開機時自動啟動</h3>
+<p>在右鍵選單勾選 <span class="k">開機時自動啟動</span>，下次登入 Windows 時程式就會自己開起來。
+再點一次取消。不需要管理員權限，只影響你自己這個 Windows 帳號。</p>
+
+<p>勾選時會在登錄檔的
+<code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run</code>
+寫一個叫 <code>EatShiamy</code> 的值，內容只有 <code>EatShiamy.exe</code> 的路徑；
+取消勾選就把它刪掉。</p>
+<ul>
+  <li><strong>資料夾搬走之後要重新勾一次。</strong>登錄檔裡記的是舊位置，
+      所以搬完之後選單上會變成沒勾，再勾一次就換成新位置。</li>
+  <li><strong>要刪掉整個資料夾之前，先取消勾選。</strong>忘了的話那個值會留在登錄檔裡，
+      可以到工作管理員的「啟動應用程式」把 <code>EatShiamy</code> 停用，
+      或在 PowerShell 執行下面這行把它刪掉：
+<pre>reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v EatShiamy</pre></li>
+  <li>在工作管理員或 Windows 設定裡把它停用之後，選單上<strong>仍然顯示勾選</strong>，
+      因為程式不讀那邊的狀態。要重新打開，也請回到那裡打開。</li>
+  <li>只有下載回來的 <code>EatShiamy.exe</code> 可以用。從原始碼執行時這一項是灰的。</li>
+</ul>
+<p>想要開起來時先不攔鍵盤，可以搭配<a href="#start-suspended">啟動後預設停用</a>。</p>
 
 <h2 id="typing">打字</h2>
 
@@ -498,6 +521,26 @@
   <li>自動停用與恢復時條子不會閃一下，看系統匣圖示的顏色就知道現在是不是停用中。</li>
 </ul>
 
+<h3 id="start-suspended">啟動後預設停用</h3>
+<p>想讓程式一開起來先不攔鍵盤，要用的時候再自己打開，就到右鍵選單
+<span class="k">停用設定</span> 勾選 <span class="k">啟動後預設停用</span>。
+勾選的當下不會有變化，下次啟動才生效。</p>
+
+<p>開起來之後要恢復，下面任何一個都可以：</p>
+<ul>
+  <li>點狀態列最左邊的 <span class="k">停用中</span>，或右邊的 <span class="k">停</span>。</li>
+  <li>左鍵點一下系統匣圖示。</li>
+  <li>按你自己設的停用／恢復鍵，見<a href="#custom-hotkey">自訂切換鍵、停用鍵與全半形鍵</a>。
+      這顆鍵預設沒有設，想用鍵盤恢復要先設好。</li>
+</ul>
+
+<p>另外幾件事：</p>
+<ul>
+  <li>更新完、或回復上一版之後的重新啟動也算啟動，開起來一樣是停用中。</li>
+  <li><a href="#auto-suspend">自動啟停</a>不會替你恢復這次停用，切到哪支程式都一樣，要自己動手。</li>
+  <li>自動啟停開著時，在清單上的程式裡手動恢復，會照平常的規則把那支程式移出清單。</li>
+</ul>
+
 <h2 id="status-bar">狀態列</h2>
 
 <div class="scroll">
@@ -577,7 +620,8 @@ Windows 通知。開著專注輔助、或關掉了 Windows 通知而收不到的
 點它循環切換，也可以打 <code>,,t</code> / <code>,,c</code> / <code>,,sp</code>。
 <strong>按 <kbd>Enter</kbd> 送出的英文不會被轉</strong>，繁簡只作用在中文候選字。</p>
 
-<p>全形與輸出方式會被記住；中英模式與停用狀態不記，每次開啟都是嘸蝦米、啟用中。</p>
+<p>全形與輸出方式會被記住；中英模式與停用狀態不記，每次開啟都是嘸蝦米、啟用中。
+想要一開起來就是停用中，見<a href="#start-suspended">啟動後預設停用</a>。</p>
 
 <h3 id="speed">速成提示</h3>
 
